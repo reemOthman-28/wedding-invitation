@@ -17,7 +17,6 @@
   --wine-l:#b8697a;
   --blush:#ecd3d3;
   --gold:#b89a6a;
-  box-sizing:border-box;
 }
 
 * { box-sizing:border-box; }
@@ -57,7 +56,7 @@ section {
   position:relative;
   max-width:350px;
   width:100%;
-  padding:38px 26px;
+  padding:30px 24px;
   background:rgba(251,246,238,.7);
   border:1px solid var(--wine-l);
   outline:1px solid var(--blush);
@@ -102,8 +101,8 @@ section {
 .msg {
   font-size:20px;
   font-style:italic;
-  line-height:1.55;
-  margin:13px 0;
+  line-height:1.45;
+  margin:6px 0;
 }
 
 .msg.big {
@@ -116,8 +115,8 @@ section {
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:10px;
-  margin:20px 0;
+  gap:8px;
+  margin:8px 0;
   color:var(--gold);
 }
 
@@ -129,7 +128,7 @@ section {
 }
 
 .hint {
-  margin-top:24px;
+  margin-top:18px;
   border:0;
   background:transparent;
   color:var(--wine);
@@ -167,6 +166,44 @@ section {
   margin:10px 0 0;
 }
 
+/* COUNTDOWN */
+.countdown {
+  margin:14px 0 18px;
+}
+
+.count-title {
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--gold);
+  margin:0 0 12px;
+}
+
+.count-grid {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+
+.count-grid div {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:48px;
+}
+
+.count-grid span {
+  font-size:25px;
+  color:var(--wine);
+  font-weight:600;
+}
+
+.count-grid small {
+  font-size:10px;
+  letter-spacing:1px;
+  color:var(--wine-l);
+  text-transform:uppercase;
+}
+
 .venue {
   font-size:27px;
   font-weight:600;
@@ -181,6 +218,7 @@ section {
   color:var(--wine-l);
 }
 
+/* CURTAINS */
 .curtain {
   position:fixed;
   top:0;
@@ -226,6 +264,7 @@ section {
 
 .open .valance { transform:translateY(-110%); }
 
+/* START SCREEN */
 .start {
   position:fixed;
   z-index:12;
@@ -278,6 +317,7 @@ section {
   box-shadow:0 6px 18px rgba(90,40,50,.3);
 }
 
+/* FALLING ROSE PETALS */
 .petal {
   position:fixed;
   top:-30px;
@@ -336,6 +376,13 @@ section {
   background:var(--wine);
   transform:rotate(-45deg);
 }
+
+@media(max-width:380px) {
+  .count-grid { gap:7px; }
+  .count-grid div { min-width:43px; }
+  .count-grid span { font-size:22px; }
+  .box { padding:26px 18px; }
+}
 </style>
 </head>
 
@@ -354,19 +401,25 @@ section {
       </div>
 
       <div class="line">&#10048;</div>
+
       <p class="msg big">
-        Some love stories are too beautiful to be celebrated alone.
+        Some love stories are too beautiful to celebrate alone.
       </p>
 
       <p class="msg">
-        As we begin our new chapter, we'd love to share this special moment with the people who mean the most to us.
+        As we begin our new chapter, we’d love to share this special moment with the people who mean the most to us.
       </p>
 
       <p class="msg">
-        Your presence would mean more than words could ever say.
+        Your presence would make our day complete.
       </p>
+
       <div class="line">&#10048;</div>
 
+      <p class="msg big">
+        With all our love,<br>
+        Ziad &amp; Nourhan
+      </p>
 
       <button class="hint" type="button" onclick="goToDetails()">
         <span class="hint-title">There's more to our story…</span>
@@ -383,6 +436,32 @@ section {
       <p class="small">Save the date</p>
 
       <p class="date">Friday, Dec 11th</p>
+
+      <div class="countdown">
+        <p class="count-title" id="countTitle">COUNTING DOWN TO FOREVER</p>
+
+        <div class="count-grid" id="countGrid">
+          <div>
+            <span id="days">00</span>
+            <small>Days</small>
+          </div>
+
+          <div>
+            <span id="hours">00</span>
+            <small>Hours</small>
+          </div>
+
+          <div>
+            <span id="minutes">00</span>
+            <small>Minutes</small>
+          </div>
+
+          <div>
+            <span id="seconds">00</span>
+            <small>Seconds</small>
+          </div>
+        </div>
+      </div>
 
       <div class="line">&#10048;</div>
 
@@ -423,12 +502,49 @@ section {
 </div>
 
 <script>
+
+/* SCROLL TO DETAILS */
 function goToDetails() {
   document.getElementById('det').scrollIntoView({
     behavior:'smooth'
   });
 }
 
+/* COUNTDOWN */
+function updateCountdown() {
+  var weddingDate = new Date('2026-12-11T19:00:00+02:00');
+  var now = new Date();
+  var diff = weddingDate - now;
+
+  if (diff <= 0) {
+    document.getElementById('countTitle').textContent =
+      "TODAY IS THE DAY!";
+    document.getElementById('countGrid').style.display = 'none';
+    return;
+  }
+
+  var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  var minutes = Math.floor((diff / (1000 * 60)) % 60);
+  var seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById('days').textContent =
+    String(days).padStart(2,'0');
+
+  document.getElementById('hours').textContent =
+    String(hours).padStart(2,'0');
+
+  document.getElementById('minutes').textContent =
+    String(minutes).padStart(2,'0');
+
+  document.getElementById('seconds').textContent =
+    String(seconds).padStart(2,'0');
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* FALLING PETALS */
 var colors=[
   '#8a3446','#b8697a','#d79aa6',
   '#ecd3d3','#f8f0e3','#a24a5c'
@@ -453,6 +569,7 @@ function petal() {
   setTimeout(function(){p.remove()},9000);
 }
 
+/* MUSIC */
 var ac,master,music,bus,barI=0,nextT=0,eighth=0.4,muted=false;
 
 var CH=[
@@ -606,6 +723,7 @@ function startAudio() {
   } catch(e) {}
 }
 
+/* OPEN INVITATION */
 document.getElementById('btn').addEventListener('click',function() {
 
   startAudio();
@@ -628,6 +746,7 @@ document.getElementById('btn').addEventListener('click',function() {
 
 });
 
+/* MUTE BUTTON */
 document.getElementById('mute').addEventListener('click',function() {
 
   muted=!muted;
@@ -644,6 +763,7 @@ document.getElementById('mute').addEventListener('click',function() {
 
 });
 
+/* PAUSE AUDIO WHEN TAB IS HIDDEN */
 document.addEventListener('visibilitychange',function() {
   if(!ac)return;
 
@@ -651,6 +771,7 @@ document.addEventListener('visibilitychange',function() {
   else ac.resume();
 });
 
+/* SHOW SECOND PAGE */
 var b2=document.getElementById('b2');
 
 new IntersectionObserver(function(es) {
