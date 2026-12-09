@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ziad &amp; Nourhan – Wedding Invitation</title>
+<meta name="claude:search" content="Elegant digital wedding invitation for Ziad and Nourhan, December 11th at 7 pm, Royal Lamour Elite. A beige curtain opens with a soft sound, rose petals fall, then a love note and a separate details section appear in beige and soft burgundy.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+<style>
+:root{--beige:#efe2cf;--beige-d:#d9c4a6;--beige-l:#f8f0e3;--cream:#fbf6ee;--wine:#8a3446;--wine-l:#b8697a;--blush:#ecd3d3;--gold:#b89a6a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--beige-d);overflow:hidden}
+body{font-family:'Cormorant Garamond','Georgia',serif;color:var(--wine)}
+.scroller{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;background:linear-gradient(180deg,var(--cream),var(--blush));-webkit-overflow-scrolling:touch}
+section{min-height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 22px;box-sizing:border-box}
+.box{position:relative;max-width:350px;width:100%;padding:44px 26px 38px;background:rgba(251,246,238,.7);border:1px solid var(--wine-l);outline:1px solid var(--blush);outline-offset:6px;border-radius:3px;
+opacity:0;transform:translateY(24px);transition:opacity 1.6s ease,transform 1.6s ease}
+.box.show{opacity:1;transform:none}
+#msg .box{transition-delay:.9s}
+.small{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--wine-l);margin:0}
+.names{font-family:'Pinyon Script','Snell Roundhand',cursive;font-size:50px;line-height:1.05;margin:4px 0 6px;color:var(--wine)}
+.amp{display:block;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold)}
+.msg{font-size:21px;font-style:italic;line-height:1.6;margin:14px 0 0}
+.msg.big{font-size:23px;font-weight:500;color:var(--wine)}
+.line{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0;color:var(--gold)}
+.line:before,.line:after{content:"";width:46px;height:1px;background:var(--gold)}
+.hint{margin-top:22px;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.date{font-size:32px;font-weight:600;letter-spacing:2px;margin:10px 0 0}
+.venue{font-size:27px;font-weight:600;letter-spacing:1px;margin:10px 0 0}
+.time{font-size:26px;letter-spacing:5px;margin:10px 0 0;color:var(--wine-l)}
+.curtain{position:fixed;top:0;bottom:0;width:50.3%;z-index:10;transition:transform 2.6s cubic-bezier(.77,0,.18,1);
+background:repeating-linear-gradient(90deg,var(--beige-d) 0,var(--beige) 12%,var(--beige-l) 20%,var(--beige) 28%,var(--beige-d) 38%);box-shadow:0 0 36px rgba(90,60,30,.35)}
+.curtain.l{left:0;border-right:2px solid var(--gold)}
+.curtain.r{right:0;border-left:2px solid var(--gold)}
+.open .curtain.l{transform:translateX(-103%)}
+.open .curtain.r{transform:translateX(103%)}
+.curtain.l .valance{position:fixed;top:0;left:0;right:0;height:36px;z-index:11;background:linear-gradient(var(--beige-l),var(--beige-d));border-bottom:2px solid var(--gold);transition:transform 1.6s ease 1.2s}
+.open .valance{transform:translateY(-110%)}
+.start{position:fixed;z-index:12;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:90%;transition:opacity .6s}
+.open .start{opacity:0;pointer-events:none}
+.start .n{font-family:'Pinyon Script','Snell Roundhand',cursive;font-size:50px;line-height:1.1;color:var(--wine)}
+.start .a{font-style:italic;font-size:26px;color:var(--gold);display:block}
+.start p{margin:14px 0 20px;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--wine-l)}
+.start button{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:3px;text-transform:uppercase;padding:12px 32px;border-radius:40px;border:1px solid var(--wine);background:var(--wine);color:var(--cream);cursor:pointer;box-shadow:0 6px 18px rgba(90,40,50,.3)}
+.petal{position:fixed;top:-30px;z-index:20;pointer-events:none;border-radius:150% 0 150% 0;opacity:.9;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot));opacity:.7}}
+.snd{margin-top:14px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+#mute{position:fixed;z-index:30;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:38px;height:38px;border-radius:50%;border:1px solid var(--wine-l);background:rgba(251,246,238,.85);color:var(--wine);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s ease 1.5s;position:fixed}
+.open #mute{opacity:1;pointer-events:auto}
+#mute.off:after{content:"";position:absolute;left:8px;right:8px;top:50%;height:1.5px;background:var(--wine);transform:rotate(-45deg)}
+</style>
+</head>
+<body>
+<div class="scroller" id="sc">
+  <section id="msg">
+    <div class="box" id="b1">
+      <p class="small">With love</p>
+      <div class="names">Ziad<span class="amp">&amp;</span>Nourhan</div>
+      <div class="line">&#10048;</div>
+      <p class="msg big">This invitation was created with love, especially for you.</p>
+      <p class="msg">It’s our special way of inviting the people who mean the most to us.</p>
+      <p class="msg">Made with love, just for you.</p>
+      <p class="hint">Scroll &darr;</p>
+    </div>
+  </section>
+  <section id="det">
+    <div class="box" id="b2">
+      <p class="small">Save the date</p>
+      <p class="date">Friday, Dec 11th</p>
+      <div class="line">&#10048;</div>
+      <p class="small">Venue</p>
+      <p class="venue">Royal Lamour Elite</p>
+      <div class="line">&#10048;</div>
+      <p class="small">Time</p>
+      <p class="time">7 PM</p>
+          </div>
+  </section>
+</div>
+<div class="valance"></div>
+<button id="mute" type="button" aria-label="Mute or unmute music">&#9834;</button>
+<div class="curtain l"></div>
+<div class="curtain r"></div>
+<div class="start">
+  <div class="n">Ziad<span class="a">&amp;</span>Nourhan</div>
+  <p>Are getting married</p>
+  <button id="btn" type="button">Open Invitation</button>
+  <div class="snd">Best with sound on &#9834;</div>
+</div>
+<script>
+var colors=['#8a3446','#b8697a','#d79aa6','#ecd3d3','#f8f0e3','#a24a5c'];
+function petal(){
+  var p=document.createElement('div');p.className='petal';
+  var s=10+Math.random()*16;
+  p.style.width=s+'px';p.style.height=s*1.3+'px';
+  p.style.left=Math.random()*100+'vw';
+  p.style.background=colors[Math.floor(Math.random()*colors.length)];
+  p.style.animationDuration=(4+Math.random()*4)+'s';
+  p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+  p.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+  document.body.appendChild(p);
+  setTimeout(function(){p.remove()},9000);
+}
+var ac,master,music,bus,barI=0,nextT=0,eighth=0.4,muted=false;
+var CH=[[48,60,64,67],[43,59,62,67],[45,60,64,69],[40,59,64,67],[41,60,65,69],[48,60,64,67],[41,60,65,69],[43,59,62,67]];
+var ML=[[76,79],[78,74],[76,72],[71,76],[77,76],[72,76],[77,81],[79,74]];
+function note(m,t,dur,vel){
+  var f=440*Math.pow(2,(m-69)/12),g=ac.createGain(),amps=[1,.42,.18,.07];
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vel,t+0.01);g.gain.setTargetAtTime(0,t+0.02,dur/4);
+  amps.forEach(function(a,k){var o=ac.createOscillator(),h=ac.createGain();o.type='sine';o.frequency.value=f*(k+1)*(1+(k?0.0006*k:0));h.gain.value=a;o.connect(h);h.connect(g);o.start(t);o.stop(t+dur+0.3)});
+  g.connect(bus);
+}
+function bar(i,t){
+  var c=CH[i],m=ML[i];
+  note(c[0],t,2.8,.45);
+  [1,2,3,2,1].forEach(function(x,s){note(c[x],t+(s+1)*eighth,1.5,.26)});
+  note(m[0],t,2.2,.5);note(m[1],t+3*eighth,2,.45);
+}
+function sched(){while(nextT<ac.currentTime+1.5){bar(barI%8,nextT);nextT+=6*eighth;barI++}}
+function velvet(){
+  var d=1.9,len=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,len,ac.sampleRate),x=b.getChannelData(0);
+  for(var i=0;i<len;i++)x[i]=(Math.random()*2-1)*(0.7+0.3*Math.sin(i/ac.sampleRate*22));
+  var s=ac.createBufferSource();s.buffer=b;
+  var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=620;
+  var hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=110;
+  var g=ac.createGain(),t=ac.currentTime;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.09,t+0.45);g.gain.linearRampToValueAtTime(0.05,t+1.2);g.gain.linearRampToValueAtTime(0,t+d);
+  s.connect(lp);lp.connect(hp);hp.connect(g);g.connect(master);s.start();
+}
+function startAudio(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    ac=new AC();if(ac.resume)ac.resume();
+    master=ac.createGain();master.connect(ac.destination);
+    music=ac.createGain();music.gain.value=0.0001;music.connect(master);
+    var rl=Math.floor(ac.sampleRate*2.4),ib=ac.createBuffer(2,rl,ac.sampleRate);
+    for(var ch=0;ch<2;ch++){var d=ib.getChannelData(ch);for(var i=0;i<rl;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/rl,2.5)}
+    var cv=ac.createConvolver();cv.buffer=ib;var wet=ac.createGain();wet.gain.value=0.4;cv.connect(wet);wet.connect(music);
+    bus=ac.createGain();bus.connect(music);bus.connect(cv);
+    velvet();
+    var t=ac.currentTime,g=music.gain;
+    g.setValueAtTime(0.04,t);g.linearRampToValueAtTime(0.07,t+1.2);g.linearRampToValueAtTime(0.28,t+5);g.linearRampToValueAtTime(0.15,t+9);
+    nextT=t+0.8;sched();setInterval(sched,400);
+  }catch(e){}
+}
+document.getElementById('btn').addEventListener('click',function(){
+  startAudio();
+  document.body.classList.add('open');
+  document.getElementById('b1').classList.add('show');
+  setTimeout(function(){var n=0,t=setInterval(function(){petal();petal();if(++n>70)clearInterval(t)},150)},1200);
+});
+document.getElementById('mute').addEventListener('click',function(){
+  muted=!muted;this.classList.toggle('off',muted);
+  if(master)master.gain.setTargetAtTime(muted?0:1,ac.currentTime,0.15);
+});
+document.addEventListener('visibilitychange',function(){
+  if(!ac)return;if(document.hidden)ac.suspend();else ac.resume();
+});
+var b2=document.getElementById('b2');
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)b2.classList.add('show')})},{root:document.getElementById('sc'),threshold:.4}).observe(b2);
+</script>
+</body>
+</html>
