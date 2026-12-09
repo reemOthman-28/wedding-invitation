@@ -2,786 +2,688 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Ziad &amp; Nourhan – Wedding Invitation</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziad & Nourhan | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --beige:#efe2cf;
-  --beige-d:#d9c4a6;
-  --beige-l:#f8f0e3;
-  --cream:#fbf6ee;
-  --wine:#8a3446;
-  --wine-l:#b8697a;
-  --blush:#ecd3d3;
-  --gold:#b89a6a;
+  --cream: #f8f1e7;
+  --beige: #eee1d0;
+  --wine: #7d1f35;
+  --dark-wine: #541326;
+  --gold: #b69a6a;
+  --text: #5d3b3b;
 }
 
-* { box-sizing:border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-html,body {
-  height:100%;
-  margin:0;
-  background:var(--beige-d);
-  overflow:hidden;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family:'Cormorant Garamond','Georgia',serif;
-  color:var(--wine);
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
 }
 
-.scroller {
-  position:fixed;
-  inset:0;
-  overflow-y:auto;
-  scroll-snap-type:y mandatory;
-  background:linear-gradient(180deg,var(--cream),var(--blush));
-  -webkit-overflow-scrolling:touch;
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
 
-section {
-  min-height:100%;
-  scroll-snap-align:start;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:30px 22px;
+.page {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
 }
 
 .box {
-  position:relative;
-  max-width:350px;
-  width:100%;
-  padding:30px 24px;
-  background:rgba(251,246,238,.7);
-  border:1px solid var(--wine-l);
-  outline:1px solid var(--blush);
-  outline-offset:6px;
-  border-radius:3px;
-  opacity:0;
-  transform:translateY(24px);
-  transition:opacity 1.6s ease,transform 1.6s ease;
+  width: 100%;
+  max-width: 650px;
+  min-height: 75vh;
+  padding: 45px 25px;
+  background: rgba(255,255,255,.45);
+  border: 1px solid rgba(182,154,106,.55);
+  outline: 1px solid rgba(182,154,106,.25);
+  outline-offset: 7px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 40px rgba(80,30,30,.06);
 }
 
-.box.show {
-  opacity:1;
-  transform:none;
-}
-
-#msg .box { transition-delay:.9s; }
-
-.small {
-  font-size:13px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  color:var(--wine-l);
-  margin:0;
+.small-title {
+  font-size: 15px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 .names {
-  font-family:'Pinyon Script','Snell Roundhand',cursive;
-  font-size:50px;
-  line-height:1.05;
-  margin:4px 0 6px;
-  color:var(--wine);
+  font-family: 'Great Vibes', cursive;
+  color: var(--wine);
+  font-size: clamp(58px, 12vw, 92px);
+  line-height: 1.3;
+  margin: 18px 0;
 }
 
 .amp {
-  display:block;
-  font-style:italic;
-  font-family:'Cormorant Garamond',serif;
-  font-size:24px;
-  color:var(--gold);
-}
-
-.msg {
-  font-size:20px;
-  font-style:italic;
-  line-height:1.45;
-  margin:6px 0;
-}
-
-.msg.big {
-  font-size:23px;
-  font-weight:500;
-  color:var(--wine);
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--gold);
+  font-style: italic;
 }
 
 .line {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  margin:8px 0;
-  color:var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+  color: var(--gold);
+  width: 100%;
 }
 
-.line:before,.line:after {
-  content:"";
-  width:46px;
-  height:1px;
-  background:var(--gold);
+.line:before,
+.line:after {
+  content: "";
+  width: 46px;
+  height: 1px;
+  background: var(--gold);
 }
 
-.hint {
-  margin-top:18px;
-  border:0;
-  background:transparent;
-  color:var(--wine);
-  font-family:'Cormorant Garamond',serif;
-  cursor:pointer;
-  animation:bob 2s ease-in-out infinite;
-  display:block;
-  width:100%;
+.flower {
+  color: var(--wine);
+  font-size: 22px;
 }
 
-.hint .hint-title {
-  display:block;
-  font-size:19px;
-  font-style:italic;
-  letter-spacing:1px;
+.message {
+  max-width: 450px;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 15px auto;
 }
 
-.hint .hint-sub {
-  display:block;
-  margin-top:8px;
-  font-size:11px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  color:var(--gold);
+.scroll-hint {
+  margin-top: 35px;
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 2px;
+  animation: float 2s infinite;
 }
 
-@keyframes bob {
-  50% { transform:translateY(6px); }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
 }
 
-.date {
-  font-size:32px;
-  font-weight:600;
-  letter-spacing:2px;
-  margin:10px 0 0;
+.section-title {
+  font-family: 'Great Vibes', cursive;
+  color: var(--wine);
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.detail {
+  margin: 13px 0;
+}
+
+.detail-label {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.detail-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  color: var(--dark-wine);
+}
+
+.detail-date {
+  font-size: 24px;
 }
 
 /* COUNTDOWN */
+
+.countdown-area {
+  width: 100%;
+  max-width: 460px;
+  margin: 25px auto 10px;
+  padding: 18px 12px;
+  border-top: 1px solid rgba(182,154,106,.5);
+  border-bottom: 1px solid rgba(182,154,106,.5);
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+
+.countdown-heading {
+  color: var(--wine);
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
 .countdown {
-  margin:14px 0 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
 }
 
-.count-title {
-  font-size:11px;
-  letter-spacing:3px;
-  color:var(--gold);
-  margin:0 0 12px;
+.time-box {
+  background: var(--beige);
+  padding: 12px 4px;
+  border-radius: 4px;
 }
 
-.count-grid {
-  display:flex;
-  justify-content:center;
-  gap:12px;
+.time-number {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  color: var(--wine);
+  font-size: clamp(24px, 6vw, 34px);
+  line-height: 1.2;
 }
 
-.count-grid div {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  min-width:48px;
+.time-label {
+  display: block;
+  color: #8a6b5c;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 5px;
+  text-transform: uppercase;
 }
 
-.count-grid span {
-  font-size:25px;
-  color:var(--wine);
-  font-weight:600;
+.countdown-note {
+  font-size: 13px;
+  color: #987b6b;
+  margin-top: 12px;
+  font-style: italic;
 }
 
-.count-grid small {
-  font-size:10px;
-  letter-spacing:1px;
-  color:var(--wine-l);
-  text-transform:uppercase;
-}
-
-.venue {
-  font-size:27px;
-  font-weight:600;
-  letter-spacing:1px;
-  margin:10px 0 0;
-}
-
-.time {
-  font-size:26px;
-  letter-spacing:5px;
-  margin:10px 0 0;
-  color:var(--wine-l);
+#countdown-finished {
+  display: none;
+  color: var(--wine);
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
 }
 
 /* CURTAINS */
+
+.curtains {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  pointer-events: none;
+}
+
 .curtain {
-  position:fixed;
-  top:0;
-  bottom:0;
-  width:50.3%;
-  z-index:10;
-  transition:transform 2.6s cubic-bezier(.77,0,.18,1);
-  background:repeating-linear-gradient(
-    90deg,
-    var(--beige-d) 0,
-    var(--beige) 12%,
-    var(--beige-l) 20%,
-    var(--beige) 28%,
-    var(--beige-d) 38%
-  );
-  box-shadow:0 0 36px rgba(90,60,30,.35);
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, #d8c3aa, #f0e3d1, #d8c3aa);
+  position: relative;
+  transition: transform 2.2s cubic-bezier(.7,0,.2,1);
+  box-shadow: inset 0 0 35px rgba(90,40,30,.12);
 }
 
-.curtain.l {
-  left:0;
-  border-right:2px solid var(--gold);
+.curtain.left {
+  border-right: 2px solid rgba(182,154,106,.5);
 }
 
-.curtain.r {
-  right:0;
-  border-left:2px solid var(--gold);
+.curtain.right {
+  border-left: 2px solid rgba(182,154,106,.5);
 }
 
-.open .curtain.l { transform:translateX(-103%); }
-.open .curtain.r { transform:translateX(103%); }
-
-.curtain.l .valance {
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  height:36px;
-  z-index:11;
-  background:linear-gradient(var(--beige-l),var(--beige-d));
-  border-bottom:2px solid var(--gold);
-  transition:transform 1.6s ease 1.2s;
+.curtains.open .left {
+  transform: translateX(-100%);
 }
 
-.open .valance { transform:translateY(-110%); }
-
-/* START SCREEN */
-.start {
-  position:fixed;
-  z-index:12;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  text-align:center;
-  width:90%;
-  transition:opacity .6s;
+.curtains.open .right {
+  transform: translateX(100%);
 }
 
-.open .start {
-  opacity:0;
-  pointer-events:none;
+.curtain:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: rgba(255,255,255,.12);
 }
 
-.start .n {
-  font-family:'Pinyon Script','Snell Roundhand',cursive;
-  font-size:50px;
-  line-height:1.1;
-  color:var(--wine);
+.curtain.left:after {
+  right: 20px;
 }
 
-.start .a {
-  font-style:italic;
-  font-size:26px;
-  color:var(--gold);
-  display:block;
+.curtain.right:after {
+  left: 20px;
 }
 
-.start p {
-  margin:14px 0 20px;
-  font-size:13px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  color:var(--wine-l);
+.open-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  transition: opacity .8s ease;
 }
 
-.start button {
-  font-family:'Cormorant Garamond',serif;
-  font-size:18px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  padding:12px 32px;
-  border-radius:40px;
-  border:1px solid var(--wine);
-  background:var(--wine);
-  color:var(--cream);
-  cursor:pointer;
-  box-shadow:0 6px 18px rgba(90,40,50,.3);
+.open-screen.hide {
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* FALLING ROSE PETALS */
+.open-screen h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  color: var(--wine);
+  margin-bottom: 12px;
+}
+
+.open-screen p {
+  color: var(--dark-wine);
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.open-button {
+  border: 1px solid var(--gold);
+  background: var(--wine);
+  color: white;
+  padding: 13px 35px;
+  letter-spacing: 3px;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.open-button:hover {
+  background: var(--dark-wine);
+  transform: translateY(-2px);
+}
+
+/* PETALS */
+
+#petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
 .petal {
-  position:fixed;
-  top:-30px;
-  z-index:20;
-  pointer-events:none;
-  border-radius:150% 0 150% 0;
-  opacity:.9;
-  animation:fall linear forwards;
+  position: absolute;
+  top: -30px;
+  color: var(--wine);
+  opacity: .65;
+  animation: fall linear infinite;
 }
 
 @keyframes fall {
-  to {
-    transform:translate3d(var(--dx),110vh,0) rotate(var(--rot));
-    opacity:.7;
+  0% {
+    transform: translateY(-30px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(600deg);
   }
 }
 
-.snd {
-  margin-top:14px;
-  font-size:12px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  color:var(--gold);
+.music-button {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 30;
+  border: 1px solid var(--gold);
+  background: var(--cream);
+  color: var(--wine);
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  font-size: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
 }
 
-#mute {
-  position:fixed;
-  z-index:30;
-  right:14px;
-  bottom:calc(14px + env(safe-area-inset-bottom,0px));
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  border:1px solid var(--wine-l);
-  background:rgba(251,246,238,.85);
-  color:var(--wine);
-  font-size:18px;
-  cursor:pointer;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity 1s ease 1.5s;
+footer {
+  margin-top: 22px;
+  font-family: 'Great Vibes', cursive;
+  color: var(--wine);
+  font-size: 32px;
 }
 
-.open #mute {
-  opacity:1;
-  pointer-events:auto;
-}
+@media(max-width:480px) {
+  .box {
+    padding: 35px 18px;
+    min-height: 80vh;
+  }
 
-#mute.off:after {
-  content:"";
-  position:absolute;
-  left:8px;
-  right:8px;
-  top:50%;
-  height:1.5px;
-  background:var(--wine);
-  transform:rotate(-45deg);
-}
+  .message {
+    font-size: 15px;
+  }
 
-@media(max-width:380px) {
-  .count-grid { gap:7px; }
-  .count-grid div { min-width:43px; }
-  .count-grid span { font-size:22px; }
-  .box { padding:26px 18px; }
+  .countdown-area {
+    padding: 15px 5px;
+  }
+
+  .time-box {
+    padding: 10px 2px;
+  }
+
+  .time-label {
+    font-size: 9px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="scroller" id="sc">
+<div id="petals"></div>
+
+<div class="curtains" id="curtains">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+</div>
+
+<div class="open-screen" id="openScreen">
+  <h2>Ziad & Nourhan</h2>
+  <p>A LITTLE INVITATION TO OUR BIG DAY</p>
+  <button class="open-button" onclick="openInvitation()">OPEN INVITATION</button>
+</div>
+
+<main>
 
   <!-- FIRST PAGE -->
-  <section id="msg">
-    <div class="box" id="b1">
+  <section class="page" id="home">
+    <div class="box">
 
-      <p class="small">With love</p>
+      <div class="small-title">Together with our families</div>
 
-      <div class="names">
-        Ziad<span class="amp">&amp;</span>Nourhan
+      <div class="line">
+        <span class="flower">❀</span>
       </div>
 
-      <div class="line">&#10048;</div>
+      <div class="names">
+        Ziad
+        <span class="amp">&</span>
+        Nourhan
+      </div>
 
-      <p class="msg big">
+      <div class="line">
+        <span class="flower">✿</span>
+      </div>
+
+      <p class="message">
         Some love stories are too beautiful to celebrate alone.
-      </p>
-
-      <p class="msg">
-        As we begin our new chapter, we’d love to share this special moment with the people who mean the most to us.
-      </p>
-
-      <p class="msg">
+        <br><br>
+        As we begin our new chapter, we'd love to share this special moment with the people who mean the most to us.
+        <br><br>
         Your presence would make our day complete.
       </p>
 
-      <div class="line">&#10048;</div>
+      <footer>With all our love</footer>
 
-      <p class="msg big">
-        With all our love,<br>
-        Ziad &amp; Nourhan
-      </p>
-
-      <button class="hint" type="button" onclick="goToDetails()">
-        <span class="hint-title">There's more to our story…</span>
-        <span class="hint-sub">Scroll to discover ↓</span>
-      </button>
+      <div class="scroll-hint">
+        There's more to our story…
+        <br>
+        Scroll to discover ↓
+      </div>
 
     </div>
   </section>
 
-  <!-- SECOND PAGE -->
-  <section id="det">
-    <div class="box" id="b2">
+  <!-- DETAILS PAGE -->
+  <section class="page" id="details">
+    <div class="box">
 
-      <p class="small">Save the date</p>
+      <div class="small-title">The beginning of forever</div>
 
-      <p class="date">Friday, Dec 11th</p>
+      <h2 class="section-title">Join us</h2>
 
-      <div class="countdown">
-        <p class="count-title" id="countTitle">COUNTING DOWN TO FOREVER</p>
+      <div class="line">
+        <span class="flower">❀</span>
+      </div>
 
-        <div class="count-grid" id="countGrid">
-          <div>
-            <span id="days">00</span>
-            <small>Days</small>
-          </div>
-
-          <div>
-            <span id="hours">00</span>
-            <small>Hours</small>
-          </div>
-
-          <div>
-            <span id="minutes">00</span>
-            <small>Minutes</small>
-          </div>
-
-          <div>
-            <span id="seconds">00</span>
-            <small>Seconds</small>
-          </div>
+      <div class="detail">
+        <div class="detail-label">The Date</div>
+        <div class="detail-value detail-date">
+          Friday, December 11th, 2026
         </div>
       </div>
 
-      <div class="line">&#10048;</div>
+      <div class="detail">
+        <div class="detail-label">The Time</div>
+        <div class="detail-value">7:00 PM</div>
+      </div>
 
-      <p class="small">Venue</p>
+      <div class="detail">
+        <div class="detail-label">The Venue</div>
+        <div class="detail-value">Royal Lamour Elite</div>
+      </div>
 
-      <p class="venue">Royal Lamour Elite</p>
+      <!-- COUNTDOWN -->
+      <div class="countdown-area" id="countdown-area">
 
-      <div class="line">&#10048;</div>
+        <div class="countdown-heading" id="countdown-heading">
+          COUNTING DOWN TO FOREVER
+        </div>
 
-      <p class="small">Time</p>
+        <div class="countdown" id="countdown">
 
-      <p class="time">7 PM</p>
+          <div class="time-box">
+            <span class="time-number" id="days">00</span>
+            <span class="time-label">Days</span>
+          </div>
+
+          <div class="time-box">
+            <span class="time-number" id="hours">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+
+          <div class="time-box">
+            <span class="time-number" id="minutes">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+
+          <div class="time-box">
+            <span class="time-number" id="seconds">00</span>
+            <span class="time-label">Seconds</span>
+          </div>
+
+        </div>
+
+        <div id="countdown-finished">
+          TODAY IS THE DAY!
+        </div>
+
+        <div class="countdown-note">
+          Every second brings us closer to forever.
+        </div>
+
+      </div>
+
+      <div class="line">
+        <span class="flower">✿</span>
+      </div>
+
+      <footer>We can't wait to celebrate with you</footer>
 
     </div>
   </section>
 
-</div>
+</main>
 
-<div class="valance"></div>
-
-<button id="mute" type="button" aria-label="Mute or unmute music">
-  &#9834;
-</button>
-
-<div class="curtain l"></div>
-<div class="curtain r"></div>
-
-<div class="start">
-  <div class="n">
-    Ziad<span class="a">&amp;</span>Nourhan
-  </div>
-
-  <p>Are getting married</p>
-
-  <button id="btn" type="button">Open Invitation</button>
-
-  <div class="snd">Best with sound on &#9834;</div>
-</div>
+<button class="music-button" id="musicButton" onclick="toggleMusic()" aria-label="Toggle music">♫</button>
 
 <script>
 
-/* SCROLL TO DETAILS */
-function goToDetails() {
-  document.getElementById('det').scrollIntoView({
-    behavior:'smooth'
-  });
+/* OPEN THE INVITATION */
+
+function openInvitation() {
+  document.getElementById("curtains").classList.add("open");
+
+  const screen = document.getElementById("openScreen");
+  screen.classList.add("hide");
+
+  setTimeout(() => {
+    screen.style.display = "none";
+  }, 1000);
+
+  startMusic();
 }
 
 /* COUNTDOWN */
-function updateCountdown() {
-  var weddingDate = new Date('2026-12-11T19:00:00+02:00');
-  var now = new Date();
-  var diff = weddingDate - now;
 
-  if (diff <= 0) {
-    document.getElementById('countTitle').textContent =
-      "TODAY IS THE DAY!";
-    document.getElementById('countGrid').style.display = 'none';
+function updateCountdown() {
+
+  // December 11, 2026 at 7 PM Egypt time (UTC+2)
+  const weddingDate = new Date("2026-12-11T19:00:00+02:00").getTime();
+
+  const now = new Date().getTime();
+  const difference = weddingDate - now;
+
+  const countdown = document.getElementById("countdown");
+  const heading = document.getElementById("countdown-heading");
+  const finished = document.getElementById("countdown-finished");
+
+  if (difference <= 0) {
+    countdown.style.display = "none";
+    heading.style.display = "none";
+    finished.style.display = "block";
     return;
   }
 
-  var days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  var minutes = Math.floor((diff / (1000 * 60)) % 60);
-  var seconds = Math.floor((diff / 1000) % 60);
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
 
-  document.getElementById('days').textContent =
-    String(days).padStart(2,'0');
-
-  document.getElementById('hours').textContent =
-    String(hours).padStart(2,'0');
-
-  document.getElementById('minutes').textContent =
-    String(minutes).padStart(2,'0');
-
-  document.getElementById('seconds').textContent =
-    String(seconds).padStart(2,'0');
+  document.getElementById("days").textContent = String(days).padStart(2, "0");
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 }
 
+// Run immediately, then update every second
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
 
-/* FALLING PETALS */
-var colors=[
-  '#8a3446','#b8697a','#d79aa6',
-  '#ecd3d3','#f8f0e3','#a24a5c'
-];
+/* FALLING ROSE PETALS */
 
-function petal() {
-  var p=document.createElement('div');
-  p.className='petal';
+function createPetals() {
+  const container = document.getElementById("petals");
 
-  var s=10+Math.random()*16;
+  for (let i = 0; i < 22; i++) {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = "✿";
 
-  p.style.width=s+'px';
-  p.style.height=s*1.3+'px';
-  p.style.left=Math.random()*100+'vw';
-  p.style.background=colors[Math.floor(Math.random()*colors.length)];
-  p.style.animationDuration=(4+Math.random()*4)+'s';
-  p.style.setProperty('--dx',(Math.random()*160-80)+'px');
-  p.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (7 + Math.random() * 9) + "s";
+    petal.style.animationDelay = (Math.random() * 10) + "s";
+    petal.style.fontSize = (10 + Math.random() * 12) + "px";
 
-  document.body.appendChild(p);
-
-  setTimeout(function(){p.remove()},9000);
-}
-
-/* MUSIC */
-var ac,master,music,bus,barI=0,nextT=0,eighth=0.4,muted=false;
-
-var CH=[
-  [48,60,64,67],[43,59,62,67],
-  [45,60,64,69],[40,59,64,67],
-  [41,60,65,69],[48,60,64,67],
-  [41,60,65,69],[43,59,62,67]
-];
-
-var ML=[
-  [76,79],[78,74],[76,72],[71,76],
-  [77,76],[72,76],[77,81],[79,74]
-];
-
-function note(m,t,dur,vel) {
-  var f=440*Math.pow(2,(m-69)/12);
-  var g=ac.createGain();
-  var amps=[1,.42,.18,.07];
-
-  g.gain.setValueAtTime(.0001,t);
-  g.gain.linearRampToValueAtTime(vel,t+.01);
-  g.gain.setTargetAtTime(0,t+.02,dur/4);
-
-  amps.forEach(function(a,k) {
-    var o=ac.createOscillator();
-    var h=ac.createGain();
-
-    o.type='sine';
-    o.frequency.value=f*(k+1)*(1+(k?.0006*k:0));
-    h.gain.value=a;
-
-    o.connect(h);
-    h.connect(g);
-
-    o.start(t);
-    o.stop(t+dur+.3);
-  });
-
-  g.connect(bus);
-}
-
-function bar(i,t) {
-  var c=CH[i],m=ML[i];
-
-  note(c[0],t,2.8,.45);
-
-  [1,2,3,2,1].forEach(function(x,s) {
-    note(c[x],t+(s+1)*eighth,1.5,.26);
-  });
-
-  note(m[0],t,2.2,.5);
-  note(m[1],t+3*eighth,2,.45);
-}
-
-function sched() {
-  while(nextT<ac.currentTime+1.5) {
-    bar(barI%8,nextT);
-    nextT+=6*eighth;
-    barI++;
+    container.appendChild(petal);
   }
 }
 
-function velvet() {
-  var d=1.9;
-  var len=Math.floor(ac.sampleRate*d);
-  var b=ac.createBuffer(1,len,ac.sampleRate);
-  var x=b.getChannelData(0);
+createPetals();
 
-  for(var i=0;i<len;i++) {
-    x[i]=(Math.random()*2-1)*
-      (.7+.3*Math.sin(i/ac.sampleRate*22));
-  }
+/* BACKGROUND MUSIC USING WEB AUDIO */
 
-  var s=ac.createBufferSource();
-  s.buffer=b;
+let audioContext;
+let musicOscillators = [];
+let musicPlaying = false;
+let musicTimer;
 
-  var lp=ac.createBiquadFilter();
-  lp.type='lowpass';
-  lp.frequency.value=620;
+function startMusic() {
+  if (musicPlaying) return;
 
-  var hp=ac.createBiquadFilter();
-  hp.type='highpass';
-  hp.frequency.value=110;
-
-  var g=ac.createGain();
-  var t=ac.currentTime;
-
-  g.gain.setValueAtTime(0,t);
-  g.gain.linearRampToValueAtTime(.09,t+.45);
-  g.gain.linearRampToValueAtTime(.05,t+1.2);
-  g.gain.linearRampToValueAtTime(0,t+d);
-
-  s.connect(lp);
-  lp.connect(hp);
-  hp.connect(g);
-  g.connect(master);
-  s.start();
-}
-
-function startAudio() {
   try {
-    var AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC)return;
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
 
-    ac=new AC();
-    if(ac.resume)ac.resume();
-
-    master=ac.createGain();
-    master.connect(ac.destination);
-
-    music=ac.createGain();
-    music.gain.value=.0001;
-    music.connect(master);
-
-    var rl=Math.floor(ac.sampleRate*2.4);
-    var ib=ac.createBuffer(2,rl,ac.sampleRate);
-
-    for(var ch=0;ch<2;ch++) {
-      var d=ib.getChannelData(ch);
-
-      for(var i=0;i<rl;i++) {
-        d[i]=(Math.random()*2-1)*Math.pow(1-i/rl,2.5);
-      }
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
     }
 
-    var cv=ac.createConvolver();
-    cv.buffer=ib;
+    musicPlaying = true;
 
-    var wet=ac.createGain();
-    wet.gain.value=.4;
-    cv.connect(wet);
-    wet.connect(music);
+    const notes = [
+      261.63, 329.63, 392.00, 329.63,
+      293.66, 349.23, 440.00, 349.23,
+      261.63, 329.63, 392.00, 523.25
+    ];
 
-    bus=ac.createGain();
-    bus.connect(music);
-    bus.connect(cv);
+    let index = 0;
 
-    velvet();
+    function playNote() {
+      if (!musicPlaying) return;
 
-    var t=ac.currentTime,g=music.gain;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
 
-    g.setValueAtTime(.04,t);
-    g.linearRampToValueAtTime(.07,t+1.2);
-    g.linearRampToValueAtTime(.28,t+5);
-    g.linearRampToValueAtTime(.15,t+9);
+      oscillator.type = "sine";
+      oscillator.frequency.value = notes[index % notes.length];
 
-    nextT=t+.8;
-    sched();
-    setInterval(sched,400);
+      gain.gain.setValueAtTime(0, audioContext.currentTime);
+      gain.gain.linearRampToValueAtTime(0.035, audioContext.currentTime + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 1.5);
 
-  } catch(e) {}
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 1.5);
+
+      index++;
+    }
+
+    playNote();
+    musicTimer = setInterval(playNote, 650);
+
+  } catch (error) {
+    console.log("Audio is not supported in this browser.");
+  }
 }
 
-/* OPEN INVITATION */
-document.getElementById('btn').addEventListener('click',function() {
+function stopMusic() {
+  musicPlaying = false;
+  clearInterval(musicTimer);
+}
 
-  startAudio();
+function toggleMusic() {
+  const button = document.getElementById("musicButton");
 
-  document.body.classList.add('open');
-
-  document.getElementById('b1').classList.add('show');
-
-  setTimeout(function() {
-    var n=0;
-
-    var t=setInterval(function() {
-      petal();
-      petal();
-
-      if(++n>70)clearInterval(t);
-    },150);
-
-  },1200);
-
-});
-
-/* MUTE BUTTON */
-document.getElementById('mute').addEventListener('click',function() {
-
-  muted=!muted;
-
-  this.classList.toggle('off',muted);
-
-  if(master) {
-    master.gain.setTargetAtTime(
-      muted?0:1,
-      ac.currentTime,
-      .15
-    );
+  if (musicPlaying) {
+    stopMusic();
+    button.textContent = "♫";
+  } else {
+    startMusic();
+    button.textContent = "♪";
   }
-
-});
-
-/* PAUSE AUDIO WHEN TAB IS HIDDEN */
-document.addEventListener('visibilitychange',function() {
-  if(!ac)return;
-
-  if(document.hidden)ac.suspend();
-  else ac.resume();
-});
-
-/* SHOW SECOND PAGE */
-var b2=document.getElementById('b2');
-
-new IntersectionObserver(function(es) {
-  es.forEach(function(e) {
-    if(e.isIntersecting)b2.classList.add('show');
-  });
-},{
-  root:document.getElementById('sc'),
-  threshold:.4
-}).observe(b2);
+}
 
 </script>
 
