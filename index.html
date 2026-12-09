@@ -170,9 +170,6 @@ button {
   padding: 18px 12px;
   border-top: 1px solid rgba(182,154,106,.5);
   border-bottom: 1px solid rgba(182,154,106,.5);
-  display: block;
-  visibility: visible;
-  opacity: 1;
 }
 
 .countdown-heading {
@@ -210,13 +207,6 @@ button {
   letter-spacing: 1px;
   margin-top: 5px;
   text-transform: uppercase;
-}
-
-.countdown-note {
-  font-size: 13px;
-  color: #987b6b;
-  margin-top: 12px;
-  font-style: italic;
 }
 
 #countdown-finished {
@@ -443,6 +433,7 @@ footer {
         Your presence would make our day complete.
       </p>
 
+      <footer>With all our love</footer>
 
       <div class="scroll-hint">
         There's more to our story…
@@ -490,7 +481,6 @@ footer {
         </div>
 
         <div class="countdown" id="countdown">
-
           <div class="time-box">
             <span class="time-number" id="days">00</span>
             <span class="time-label">Days</span>
@@ -510,15 +500,10 @@ footer {
             <span class="time-number" id="seconds">00</span>
             <span class="time-label">Seconds</span>
           </div>
-
         </div>
 
         <div id="countdown-finished">
           TODAY IS THE DAY!
-        </div>
-
-        <div class="countdown-note">
-          Every second brings us closer to forever.
         </div>
 
       </div>
@@ -556,16 +541,15 @@ function openInvitation() {
 /* COUNTDOWN */
 
 function updateCountdown() {
-
-  // December 11, 2026 at 7 PM Egypt time (UTC+2)
   const weddingDate = new Date("2026-12-11T19:00:00+02:00").getTime();
-
-  const now = new Date().getTime();
+  const now = Date.now();
   const difference = weddingDate - now;
 
   const countdown = document.getElementById("countdown");
   const heading = document.getElementById("countdown-heading");
   const finished = document.getElementById("countdown-finished");
+
+  if (!countdown || !heading || !finished) return;
 
   if (difference <= 0) {
     countdown.style.display = "none";
@@ -574,10 +558,14 @@ function updateCountdown() {
     return;
   }
 
-  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((difference / (1000 * 60)) % 60);
-  const seconds = Math.floor((difference / 1000) % 60);
+  countdown.style.display = "grid";
+  heading.style.display = "block";
+  finished.style.display = "none";
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
 
   document.getElementById("days").textContent = String(days).padStart(2, "0");
   document.getElementById("hours").textContent = String(hours).padStart(2, "0");
@@ -585,7 +573,6 @@ function updateCountdown() {
   document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 }
 
-// Run immediately, then update every second
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
