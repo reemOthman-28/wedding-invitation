@@ -77,8 +77,11 @@ button {
   font-family: 'Great Vibes', cursive;
   color: var(--wine);
   font-size: clamp(55px, 12vw, 92px);
-  line-height: 1.15;
+  line-height: 1.05;
   margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .amp {
@@ -86,6 +89,7 @@ button {
   font-size: 32px;
   color: var(--gold);
   font-style: italic;
+  margin: 3px 0;
 }
 
 .line {
@@ -385,12 +389,13 @@ footer {
 
   #home .names {
     font-size: clamp(55px, 14vw, 65px);
-    line-height: 1.08;
+    line-height: 1.05;
     margin: 7px 0;
   }
 
   #home .amp {
     font-size: 25px;
+    margin: 2px 0;
   }
 
   #home .line {
@@ -496,9 +501,9 @@ footer {
       </div>
 
       <div class="names">
-        Ziad
+        <span>Ziad</span>
         <span class="amp">&</span>
-        Nourhan
+        <span>Nourhan</span>
       </div>
 
       <div class="line">
