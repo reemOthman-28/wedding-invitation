@@ -363,14 +363,64 @@ footer {
   font-size: 29px;
 }
 
+/* MOBILE: FIRST PAGE FITS THE SCREEN */
+
 @media(max-width:480px) {
-  .box {
-    padding: 18px 16px;
+  #home.page {
+    min-height: 100svh;
+    height: 100svh;
+    padding: 10px 16px;
+    overflow: hidden;
+  }
+
+  #home .box {
+    padding: 17px 15px;
     min-height: 0;
   }
 
-  .message {
-    font-size: 15px;
+  #home .small-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  #home .names {
+    font-size: clamp(55px, 14vw, 65px);
+    line-height: 1.08;
+    margin: 7px 0;
+  }
+
+  #home .amp {
+    font-size: 25px;
+  }
+
+  #home .line {
+    margin: 5px 0;
+  }
+
+  #home .flower {
+    font-size: 19px;
+  }
+
+  #home .message {
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 6px auto;
+  }
+
+  #home .message br {
+    line-height: 1;
+  }
+
+  #home footer {
+    font-size: 26px;
+    margin-top: 6px;
+  }
+
+  #home .scroll-hint {
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 1.5px;
+    margin-top: 9px;
   }
 
   .countdown-area {
@@ -383,6 +433,36 @@ footer {
 
   .time-label {
     font-size: 9px;
+  }
+}
+
+@media(max-height:700px) and (max-width:480px) {
+  #home .box {
+    padding: 10px 13px;
+  }
+
+  #home .names {
+    font-size: 53px;
+    margin: 4px 0;
+  }
+
+  #home .message {
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 4px auto;
+  }
+
+  #home .line {
+    margin: 3px 0;
+  }
+
+  #home footer {
+    font-size: 24px;
+    margin-top: 4px;
+  }
+
+  #home .scroll-hint {
+    margin-top: 6px;
   }
 }
 </style>
